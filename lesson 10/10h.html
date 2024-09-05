@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>exercise 10H</title>
+
+    <style>
+      .cost-input{
+        font-size: 15px;
+        padding: 8px 10px;
+      }
+
+      .calculate-button{
+        background-color: rgb(55, 173, 55);
+        color: white;
+        border: none;
+        padding: 12px 15px 10px ;
+      }
+
+      .result-text{
+        color: red;
+      }
+    </style>
+  </head>
+
+  <body>
+    <input class="js-input cost-input" placeholder="input cost" onkeydown="onkeydownChecking(event)">
+
+    <button onclick="
+      calculate();
+    " class="calculate-button">calculate</button>
+
+    <P class="js-display"></P>
+
+    <script>
+      function onkeydownChecking(event) {
+        if (event.key === 'Enter') {
+          calculate();
+        }
+      }
+
+      function calculate() {
+        inputElement = Number(document.querySelector('.js-input').value) ;
+
+        if (inputElement <= 0) {
+          document.querySelector('.js-display')
+            .classList.add('result-text');
+          document.querySelector('.js-display')
+            .innerHTML = 'Error: cost cannot be less than $0';
+        } else {
+          if (inputElement < 40) {
+          inputElement = (inputElement *100 + 1000)/100;
+          }
+          document.querySelector('.js-display')
+          .innerHTML = `$${inputElement}`;
+          document.querySelector('.js-display')
+            .classList.remove('result-text');
+        }  
+      }
+    </script>
+  </body>
+</html>

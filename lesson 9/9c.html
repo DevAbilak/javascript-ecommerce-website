@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>exercise 9C</title>
+    </head>
+
+    <body>
+
+        <button onclick="
+            choiceDisplay('heads');
+            playGame('heads');
+        ">heads</button>
+
+        <button onclick="
+            choiceDisplay('tails');
+            playGame('tails');
+        ">tails</button>
+
+        <button onclick="
+            localStorage.removeItem('score');
+            score = {
+                wins: 0,
+                losses: 0
+            }
+            console.clear();
+        ">restart</button>
+
+        <P class="js-choice"></P>
+
+        <script>
+            let score = JSON.parse(localStorage.getItem('score')) || 
+                        {
+                            wins: 0,
+                            losses: 0
+                        };
+
+            function playGame(guess) {
+                const randomNumber = Math.random();
+                const result =(randomNumber < 0.5)? 'heads' : 'tails';
+
+                (result === guess)? score.wins++ : score.losses++ ;
+                console.log(score);
+                localStorage.setItem('score' , JSON.stringify(score));
+            }
+
+            function choiceDisplay(choice) {
+                document.querySelector('.js-choice')
+                  .innerHTML = `you chose: ${choice}`;
+            }
+        </script>
+    </body>
+</html>

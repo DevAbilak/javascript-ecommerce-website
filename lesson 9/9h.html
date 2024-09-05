@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>exercise 9H</title>
+  </head>
+
+  <body>
+    <input class="js-input" placeholder="input text" onkeyup="onkeyupChecking()">
+
+    <P class="js-display"></P>
+
+    <script>
+      function onkeyupChecking() {
+        const inputElement = document.querySelector('.js-input')
+        document.querySelector('.js-display')
+          .innerHTML = inputElement.value
+      }
+      
+    </script>
+  </body>
+</html>

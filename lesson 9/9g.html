@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>exercise 9G</title>
+  </head>
+
+  <body>
+    <input class="js-input" placeholder="input cost" onkeydown="onkeydownChecking(event)">
+
+    <button onclick="
+      calculate();
+    ">calculate</button>
+
+    <P class="js-display"></P>
+
+    <script>
+      function onkeydownChecking(event) {
+        if (event.key === 'Enter') {
+          calculate();
+        }
+      }
+
+      function calculate() {
+        inputElement = Number(document.querySelector('.js-input').value) ;
+        if (inputElement < 40) {
+          inputElement = (inputElement *100 + 1000)/100;
+        }
+        document.querySelector('.js-display')
+          .innerHTML = `$${inputElement}`;
+      }
+    </script>
+  </body>
+</html>

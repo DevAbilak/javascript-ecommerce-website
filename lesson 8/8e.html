@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>exercise 8E</title>
+    </head>
+
+    <body>
+        <script>
+            function isSameProduct(product1 , product2) {
+                result = product1.price === product2.price && product1.name === product2.name;
+                console.log(result);
+            }
+
+            const alibaba = {
+                name : 'basketball',
+                price : 3984
+            }
+
+            const amazon = {
+                name : 'basketball',
+                price : 3984
+            }
+
+            isSameProduct(alibaba,amazon);
+        </script>
+    </body>
+</html>

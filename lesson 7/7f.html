@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>exercise 7F</title>
+    </head>
+
+    <body>
+        <script>
+            function convertToFahrenheit(celsius) {
+                return `Fahrenheit : ${(celsius*9/5)+32}`;
+            }
+
+            function convertToCelsius(fahrenheit) {
+                return `Celsius : ${(fahrenheit-32)*5/9}`;
+            }
+
+            function convertTemperature(degrees , unit) {
+                if (unit === 'C') {
+                   console.log(convertToFahrenheit(degrees));
+                } else if(unit === 'F') {
+                    console.log(convertToCelsius(degrees));
+                } else {
+                    console.log('you insert the wrong parameter')
+                }
+            }
+
+            convertTemperature(25 , 'C');
+            convertTemperature(86 , 'F');
+            convertTemperature(10, 'c');
+        </script>
+    </body>
+</html>
