@@ -41,7 +41,7 @@ products.forEach((products) => {
 
     <div class="product-spacer"></div>
 
-    <div class="added-to-cart">
+    <div class="added-to-cart js-confirmation-text-${products.id}">
       <img src="images/icons/checkmark.png">
       Added
     </div>
@@ -59,6 +59,7 @@ document.querySelector('.js-products-grid')
   .innerHTML = productHTML;
 
 let cartQuantity = 0;
+let notificationTimeOut;
 
 document.querySelectorAll('.js-add-to-cart-button')
   .forEach((button) => {
@@ -67,6 +68,16 @@ document.querySelectorAll('.js-add-to-cart-button')
       let matchingItem;
 
       let selectorQuantity = Number(document.querySelector(`.js-quantity-selector-${productId}`).value);
+
+      document.querySelector(`.js-confirmation-text-${productId}`)
+        .classList.add('add-confirmation-text');
+
+       clearTimeout(notificationTimeOut);
+
+      notificationTimeOut = setTimeout(() => {
+        document.querySelector(`.js-confirmation-text-${productId}`)
+        .classList.remove('add-confirmation-text');
+      }, 2000);
       
       cart.forEach((item) => {
         if (productId === item.productId ) {
