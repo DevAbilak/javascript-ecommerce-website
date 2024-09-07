@@ -98,6 +98,8 @@ cart.forEach((item) => {
 document.querySelector('.js-order-summary')
     .innerHTML = checkoutHTML;
 
+calculateCartQuantity();
+
 document.querySelectorAll('.js-delete-link')
   .forEach((link) => {
     link.addEventListener('click', () => {
@@ -105,5 +107,18 @@ document.querySelectorAll('.js-delete-link')
        removeFromCart(productId);
        const container = document.querySelector(`.js-cart-item-container-${productId}`);
        container.remove();
+       calculateCartQuantity();
     });
   }); 
+
+function calculateCartQuantity() {
+  let totalQuantity = 0;
+
+  cart.forEach((item) => {
+    totalQuantity += item.quantity;
+  });
+
+  document.querySelector('.js-totalQuantity-items')
+    .innerHTML = `${totalQuantity} items`;
+};
+
