@@ -132,6 +132,7 @@ document.querySelectorAll('.js-update-link')
       const productId = link.dataset.productId;
       saveQuantity(productId);
       updateQuantity(productId, newQuantity);
+      displayQuantity();
 
       document.querySelector(`.js-quantity-label-${productId}`)
         .innerHTML = newQuantity;
@@ -149,6 +150,4 @@ function displayQuantity() {
 
 function saveQuantity(productId) {
   newQuantity = Number(document.querySelector(`.js-quantity-input-${productId}`).value);
-
-  console.log(newQuantity);
 }
