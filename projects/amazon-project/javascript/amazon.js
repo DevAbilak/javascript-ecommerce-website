@@ -62,6 +62,8 @@ products.forEach((products) => {
 document.querySelector('.js-products-grid')
   .innerHTML = productHTML;
 
+calculateCartQuantity();
+
 let cartQuantity = 0;
 let notificationTimeOut;
 let selectorQuantity;
@@ -80,15 +82,17 @@ function chooseSelectorQuantity(productId) {
   }, 2000);
 }
 
-function calculateCartQuantity(params) {
+function calculateCartQuantity() {
   let totalQuantity = 0;
 
   cart.forEach((item) => {
     totalQuantity += item.quantity;
   });
 
-  document.querySelector('.js-cart-quantity')
+  if (totalQuantity > 0) {
+    document.querySelector('.js-cart-quantity')
     .innerHTML = totalQuantity;
+  }
 };
 
 document.querySelectorAll('.js-add-to-cart-button')
