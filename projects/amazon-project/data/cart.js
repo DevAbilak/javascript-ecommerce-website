@@ -9,7 +9,17 @@ export let cart = JSON.parse(localStorage.getItem('cart')) ||
 
 function saveToStorage() {
   localStorage.setItem('cart' , JSON.stringify(cart));
-}
+};
+
+
+
+export function calculateCartQuantity() {
+  let totalQuantity = 0;
+  cart.forEach((item) => {
+    totalQuantity += item.quantity;
+  });
+  return totalQuantity;
+};
 
 export function addToCart(productId , selectorQuantity) {
   let matchingItem;

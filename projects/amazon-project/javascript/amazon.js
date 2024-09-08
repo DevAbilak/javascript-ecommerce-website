@@ -1,4 +1,4 @@
-import {cart , addToCart} from "../data/cart.js";
+import {cart , addToCart, calculateCartQuantity} from "../data/cart.js";
 import {products} from "../data/products.js";
 import { formatCurrency } from "./utils/money.js";
 
@@ -62,6 +62,8 @@ products.forEach((products) => {
 document.querySelector('.js-products-grid')
   .innerHTML = productHTML;
 
+displayQuantity();
+
 calculateCartQuantity();
 
 let cartQuantity = 0;
@@ -80,15 +82,10 @@ function chooseSelectorQuantity(productId) {
     document.querySelector(`.js-confirmation-text-${productId}`)
     .classList.remove('add-confirmation-text');
   }, 2000);
-}
+};
 
-function calculateCartQuantity() {
-  let totalQuantity = 0;
-
-  cart.forEach((item) => {
-    totalQuantity += item.quantity;
-  });
-
+function displayQuantity() {
+  let totalQuantity = calculateCartQuantity();
   if (totalQuantity > 0) {
     document.querySelector('.js-cart-quantity')
     .innerHTML = totalQuantity;
@@ -102,8 +99,8 @@ document.querySelectorAll('.js-add-to-cart-button')
       chooseSelectorQuantity(productId);
       addToCart(productId , selectorQuantity);
       calculateCartQuantity();
+      displayQuantity();
     });
-
   });
 
 
