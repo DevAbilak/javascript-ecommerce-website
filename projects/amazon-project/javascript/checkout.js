@@ -131,15 +131,13 @@ document.querySelectorAll('.js-update-link')
     link.addEventListener('click', () => {
       const productId = link.dataset.productId;
       saveQuantity(productId);
-      updateQuantity(productId, newQuantity);
-      displayQuantity();
-
-      document.querySelector(`.js-quantity-label-${productId}`)
-        .innerHTML = newQuantity;
-      
-      document.querySelector(`.js-cart-item-container-${productId}`)
-        .classList.remove("is-editing-quantity");
     });
+
+    /*document.body.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter') {
+        saveQuantity(productId);
+      }
+    });*/
   });
 
 function displayQuantity() {
@@ -150,4 +148,18 @@ function displayQuantity() {
 
 function saveQuantity(productId) {
   newQuantity = Number(document.querySelector(`.js-quantity-input-${productId}`).value);
-}
+  if (newQuantity < 0 || newQuantity >= 1000) {
+    alert('Quantity must be at least 0 and less than 1000');
+    return;
+  }
+
+  updateQuantity(productId, newQuantity);
+  displayQuantity();
+
+  document.querySelector(`.js-quantity-label-${productId}`)
+  .innerHTML = newQuantity;
+  
+  document.querySelector(`.js-cart-item-container-${productId}`)
+    .classList.remove("is-editing-quantity");
+};
+
