@@ -1,11 +1,12 @@
 import {formatCurrency} from "../utils/money.js";
-import {cart} from "../../data/cart.js";
+import {cart, calculateCartQuantity} from "../../data/cart.js";
 import {products, getProduct} from "../../data/products.js";
 import {deliveryOptions, getDeliveryOption} from "../../data/deliveryOption.js";
 
 export function renderPaymentSummary() {
   let productPriceCents = 0;
   let ShippingPriceCents = 0;
+  let itemsQuantity = calculateCartQuantity();
 
   cart.forEach((item) => {
     const product = getProduct(item.productId);
@@ -28,7 +29,7 @@ export function renderPaymentSummary() {
     </div>
 
     <div class="payment-summary-row">
-      <div>product (3):</div>
+      <div>Items (${itemsQuantity}):</div>
       <div class="payment-summary-money">$
         ${formatCurrency(productPriceCents)}
       </div>
