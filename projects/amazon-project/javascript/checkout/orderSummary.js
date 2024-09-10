@@ -130,6 +130,7 @@ export function renderOrderSummary() {
         container.remove();
         calculateCartQuantity();
         displayQuantity();
+        renderPaymentSummary();
       });
     }); 
 
