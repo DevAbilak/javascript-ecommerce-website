@@ -3,6 +3,7 @@ import {products, getProduct} from "../../data/products.js";
 import {formatCurrency} from "../utils/money.js";
 import {deliveryOptions, getDeliveryOption} from "../../data/deliveryOption.js";
 import { renderPaymentSummary } from "./paymentSummary.js";
+import { renderCheckoutHeader } from "./checkoutHeader.js";
 import dayjs from 'https://unpkg.com/dayjs@1.11.10/esm/index.js';
 
 export function renderOrderSummary() {
@@ -117,7 +118,7 @@ export function renderOrderSummary() {
   document.querySelector('.js-order-summary')
       .innerHTML = checkoutHTML;
 
-  displayQuantity();
+  renderCheckoutHeader();
 
   calculateCartQuantity();
 
@@ -129,7 +130,7 @@ export function renderOrderSummary() {
         const container = document.querySelector(`.js-cart-item-container-${productId}`);
         container.remove();
         calculateCartQuantity();
-        displayQuantity();
+        renderCheckoutHeader();
         renderPaymentSummary();
       });
     }); 
@@ -157,12 +158,6 @@ export function renderOrderSummary() {
       });*/
     });
 
-  function displayQuantity() {
-    let totalQuantity = calculateCartQuantity();
-    document.querySelector('.js-totalQuantity-items')
-      .innerHTML = `${totalQuantity} items`;
-  };
-
   function saveQuantity(productId) {
     newQuantity = Number(document.querySelector(`.js-quantity-input-${productId}`).value);
     if (newQuantity < 0 || newQuantity >= 1000) {
@@ -171,7 +166,7 @@ export function renderOrderSummary() {
     }
 
     updateQuantity(productId, newQuantity);
-    displayQuantity();
+    renderCheckoutHeader();
 
     document.querySelector(`.js-quantity-label-${productId}`)
     .innerHTML = newQuantity;
