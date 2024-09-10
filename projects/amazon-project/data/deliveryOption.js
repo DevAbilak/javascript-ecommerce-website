@@ -27,14 +27,27 @@ export function getDeliveryOption(deliveryOptionId) {
 }
 
 export function calculateDeliveryDate(deliveryOption) {
-  const today = dayjs();
-  const deliveryDate = today.add(
-    deliveryOption.deliveryDays,
-    'days'
-  );
-  const dateString = deliveryDate.format(
+  let deliveryDaysToAdd = deliveryOption.deliveryDays;
+  let day = dayjs();
+  let i = 0 ;
+
+  while (i < deliveryDaysToAdd) {
+
+    if (day.add(1, 'days').format('dddd') === 'Saturday' || day.add(1, 'days').format('dddd') === 'Sunday') {
+      deliveryDaysToAdd += 1;
+    }
+
+    day = day.add(1, 'days');
+    i++;
+  
+  }
+
+  const dateString = day.format(
     'dddd, MMMM D'
   );
 
   return dateString;
 }
+
+
+
