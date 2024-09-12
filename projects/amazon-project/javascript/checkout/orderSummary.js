@@ -112,8 +112,7 @@ export function renderOrderSummary() {
       link.addEventListener('click', () => {
         const productId = link.dataset.productId;
         removeFromCart(productId);
-        const container = document.querySelector(`.js-cart-item-container-${productId}`);
-        container.remove();
+        renderOrderSummary();
         calculateCartQuantity();
         renderCheckoutHeader();
         renderPaymentSummary();
@@ -135,12 +134,6 @@ export function renderOrderSummary() {
         const productId = link.dataset.productId;
         saveQuantity(productId);
       });
-
-      /*document.body.addEventListener('keydown', (event) => {
-        if (event.key === 'Enter') {
-          saveQuantity(productId);
-        }
-      });*/
     });
 
   function saveQuantity(productId) {
@@ -152,9 +145,8 @@ export function renderOrderSummary() {
 
     updateQuantity(productId, newQuantity);
     renderCheckoutHeader();
-
-    document.querySelector(`.js-quantity-label-${productId}`)
-    .innerHTML = newQuantity;
+    renderOrderSummary();
+    renderPaymentSummary();
     
     document.querySelector(`.js-cart-item-container-${productId}`)
       .classList.remove("is-editing-quantity");
@@ -171,4 +163,3 @@ export function renderOrderSummary() {
     });
   }
 
- 
