@@ -37,29 +37,29 @@ export function renderPaymentSummary() {
 
     <div class="payment-summary-row">
       <div>Shipping &amp; handling:</div>
-      <div class="payment-summary-money">$
-        ${formatCurrency(ShippingPriceCents)}
+      <div class="payment-summary-money js-payment-summary-shipping">
+      $${formatCurrency(ShippingPriceCents)}
       </div>
     </div>
 
     <div class="payment-summary-row subtotal-row">
       <div>Total before TaxCents:</div>
-      <div class="payment-summary-money">$
-        ${formatCurrency(totalBeforeTaxCents)}
+      <div class="payment-summary-money">
+      $${formatCurrency(totalBeforeTaxCents)}
       </div>
     </div>
 
     <div class="payment-summary-row">
       <div>Estimated TaxCents (10%):</div>
-      <div class="payment-summary-money">$
-        ${formatCurrency(estimatedTaxCents)}
+      <div class="payment-summary-money">
+      $${formatCurrency(estimatedTaxCents)}
       </div>
     </div>
 
     <div class="payment-summary-row total-row">
       <div>Order total:</div>
-      <div class="payment-summary-money">$
-        ${formatCurrency(orderTotalPriceCents)}
+      <div class="payment-summary-money js-payment-summary-total">
+      $${formatCurrency(orderTotalPriceCents)}
       </div>
     </div>
 
