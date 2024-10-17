@@ -1,14 +1,21 @@
 import {renderOrderSummary} from "./checkout/orderSummary.js";
 import { renderPaymentSummary } from "./checkout/paymentSummary.js";
-import { loadProducts } from "../data/products.js";
+import { loadProducts, loadProductsFetch } from "../data/products.js";
 
 
-new Promise(() => {
+/*new Promise(() => {
   loadProducts(() => {
     resolve();
    });
 
 }).then(() => {
+  renderOrderSummary();
+  renderPaymentSummary();
+});
+*/
+
+
+loadProductsFetch().then(() => {
   renderOrderSummary();
   renderPaymentSummary();
 });
