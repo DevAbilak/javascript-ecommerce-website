@@ -4,7 +4,13 @@ import { loadProducts, loadProductsFetch } from "../data/products.js";
 
 
 async function loadPage() {
-  await  loadProductsFetch();
+  try {
+    //throw 'error1';
+    await  loadProductsFetch();
+
+  } catch (error) {
+    console.log('unexpected error. please try again later.');
+  }
 
   renderOrderSummary();
   renderPaymentSummary();
